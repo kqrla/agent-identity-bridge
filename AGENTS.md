@@ -28,3 +28,5 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+Build public pages as file-based route leaves inside a shared site frame, with route-specific metadata colocated in each leaf; this keeps navigation and page identity consistent.

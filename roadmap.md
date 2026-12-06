@@ -1,0 +1,3 @@
+- [ ] Build lowercase agentry home page and shared navigation.
+- [ ] Add /contact, /device, /idkit, and /finance pages with distinct page metadata.
+- [ ] Verify desktop/mobile rendering, page navigation, and current build logs.
