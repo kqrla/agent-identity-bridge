@@ -1,5 +1,18 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, ArrowUpRight, Check, Laptop, LockKeyhole, Pause, RefreshCw } from "lucide-react";
+import {
+  AppWindow,
+  ArrowRight,
+  ArrowUpRight,
+  FolderOpen,
+  Laptop,
+  Mail,
+  MessageCircle,
+  Phone,
+  RefreshCw,
+  ShieldCheck,
+  Smartphone,
+  Terminal,
+} from "lucide-react";
 
 import { AgentryFrame } from "@/components/agentry-frame";
 import { Button } from "@/components/ui/button";
@@ -8,10 +21,10 @@ export const Route = createFileRoute("/device")({
   component: DevicePage,
   head: () => ({
     meta: [
-      { title: "agent computer — agentry" },
-      { name: "description", content: "a persistent, owner-controlled computer for every agent." },
-      { property: "og:title", content: "agent computer — agentry" },
-      { property: "og:description", content: "a persistent, owner-controlled computer for every agent." },
+      { title: "agent computers & sidecar phones — agentry" },
+      { name: "description", content: "a persistent computer for every agent, with linux or other environments and experimental cloud-phone sidecars." },
+      { property: "og:title", content: "agent computers & sidecar phones — agentry" },
+      { property: "og:description", content: "a persistent computer for every agent, with linux or other environments and experimental cloud-phone sidecars." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -24,11 +37,11 @@ function DevicePage() {
       <section className="page-hero">
         <div className="container device-layout">
           <div className="page-copy">
-            <p className="eyebrow"><span className="status-light" />02 / compute</p>
-            <h1 className="page-title">a computer that remembers where it left off.</h1>
+            <p className="eyebrow"><span className="status-light" />02 / personal devices</p>
+            <h1 className="page-title">every agent gets its own computer.</h1>
             <p className="page-summary">
-              give an agent a workspace with its own files, logins and state. pause it, come back tomorrow,
-              and pick up where the work stopped.
+              a persistent linux workspace, or another machine environment, keeps files, logins and state between sessions.
+              pair it with an optional cloud-phone sidecar for mobile apps and phone workflows.
             </p>
             <div className="page-actions">
               <Button asChild className="action-primary">
@@ -37,26 +50,62 @@ function DevicePage() {
                 </a>
               </Button>
               <Button asChild variant="outline" className="action-secondary">
-                <Link to="/idkit">back to the id kit<ArrowRight aria-hidden="true" /></Link>
+                <Link to="/idkit">see the sample agent<ArrowRight aria-hidden="true" /></Link>
               </Button>
             </div>
           </div>
 
-          <div className="machine-scene" aria-label="illustration of a persistent agent workspace">
-            <div className="machine-topline"><span>agent workspace / ava-01</span><span className="machine-lights"><i /><i /><i /></span></div>
-            <div className="machine-screen">
-              <div className="machine-brand"><Laptop aria-hidden="true" /><span>personal compute</span></div>
-              <p className="machine-name">ava's workspace</p>
-              <p className="machine-subtitle">state saved · ready to resume</p>
-              <div className="machine-progress"><span /></div>
-              <div className="machine-facts">
-                <span><Check aria-hidden="true" />files stay</span>
-                <span><LockKeyhole aria-hidden="true" />owner controlled</span>
-                <span><Pause aria-hidden="true" />pauses between jobs</span>
+          <div className="machine-scene" aria-label="sample computer and cloud-phone homescreens for ava">
+            <div className="machine-topline">
+              <span>personal devices / ava-01</span>
+              <span className="demo-label">sample setup</span>
+            </div>
+            <div className="machine-stage">
+              <div className="workspace-view">
+                <div className="machine-screen">
+                  <div className="workspace-topbar">
+                    <div className="machine-brand"><Laptop aria-hidden="true" /><span>ava's computer</span></div>
+                    <span className="os-label">linux · persistent</span>
+                  </div>
+                  <div className="workspace-welcome">
+                    <p className="workspace-greeting">good morning, ava</p>
+                    <h2 className="machine-name">your work, right where it was.</h2>
+                    <p className="machine-subtitle">private machine · ready to resume</p>
+                  </div>
+                  <div className="workspace-dashboard">
+                    <article className="workspace-status">
+                      <span>last session</span>
+                      <strong>paused · 2 min ago</strong>
+                      <div className="machine-progress"><span /></div>
+                    </article>
+                    <div className="workspace-apps" aria-label="sample computer apps">
+                      <div className="workspace-app"><FolderOpen aria-hidden="true" /><span>files</span></div>
+                      <div className="workspace-app"><Terminal aria-hidden="true" /><span>terminal</span></div>
+                      <div className="workspace-app"><AppWindow aria-hidden="true" /><span>browser</span></div>
+                      <div className="workspace-app"><Mail aria-hidden="true" /><span>inbox</span></div>
+                    </div>
+                  </div>
+                </div>
+                <div className="machine-base"><span /><span /><span /></div>
+              </div>
+              <aside className="sidecar-phone" aria-label="sample cloud-phone sidecar">
+                <div className="phone-camera" />
+                <div className="phone-status"><span>09:41</span><span>ava-01</span></div>
+                <div className="phone-heading">
+                  <span>sidecar</span>
+                  <strong>your mobile apps</strong>
+                </div>
+                <div className="phone-apps" aria-label="sample phone apps">
+                  <div className="phone-app"><Phone aria-hidden="true" /><span>phone</span></div>
+                  <div className="phone-app"><MessageCircle aria-hidden="true" /><span>messages</span></div>
+                  <div className="phone-app"><Mail aria-hidden="true" /><span>inbox</span></div>
+                  <div className="phone-app"><ShieldCheck aria-hidden="true" /><span>2fa</span></div>
+                </div>
+                <div className="phone-prototype"><Smartphone aria-hidden="true" />prototype</div>
+              </aside>
               </div>
             </div>
-            <div className="machine-base"><span /><span /><span /></div>
-            <div className="machine-caption"><span><RefreshCw aria-hidden="true" />persistent by default</span><span>sample state</span></div>
+            <div className="machine-caption"><span><RefreshCw aria-hidden="true" />keeps its place between tasks</span><span>computer + optional phone</span></div>
           </div>
         </div>
       </section>
@@ -65,15 +114,15 @@ function DevicePage() {
         <div className="container">
           <div className="section-heading">
             <div>
-              <p className="eyebrow">a workspace, not a hotel room</p>
-              <h2 className="section-title">your machine. your choices.</h2>
+              <p className="eyebrow">one agent / one private setup</p>
+              <h2 className="section-title">always theirs. never shared.</h2>
             </div>
-            <p className="section-description">bring the infrastructure, agent and model that fit your work.</p>
+            <p className="section-description">the computer stays with its agent. add a sidecar phone when its work needs mobile apps.</p>
           </div>
           <div className="principle-grid">
-            <article><span>01</span><h3>state that stays</h3><p>files, logins and progress can be there when the agent returns.</p></article>
-            <article><span>02</span><h3>choose where it runs</h3><p>bring your own cloud, server or local machine.</p></article>
-            <article><span>03</span><h3>bring your own agent</h3><p>the computer does not lock you into one model or agent.</p></article>
+            <article><span>01</span><h3>state that stays</h3><p>files, logins and progress wait when the agent returns.</p></article>
+            <article><span>02</span><h3>linux or another image</h3><p>choose the machine environment that fits the agent's work.</p></article>
+            <article><span>03</span><h3>a phone as sidecar</h3><p>a cloud phone can host mobile apps and phone workflows; this part is still experimental.</p></article>
           </div>
         </div>
       </section>

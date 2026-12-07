@@ -105,14 +105,14 @@ function IdKitPage() {
               </a>
               <Link className="connection-row" to="/device">
                 <span className="connection-icon" data-tone="signal"><Laptop aria-hidden="true" /></span>
-                <span className="connection-detail"><span>computer / persistent</span><strong>ava's private workspace</strong></span>
+                <span className="connection-detail"><span>computer / persistent</span><strong>ava's own linux workspace</strong></span>
                 <span className="connection-state">spawnables</span>
                 <ArrowUpRight className="connection-arrow" aria-hidden="true" />
               </Link>
               <div className="connection-row connection-row-static">
                 <span className="connection-icon" data-tone="signal"><AtSign aria-hidden="true" /></span>
-                <span className="connection-detail"><span>messaging</span><strong>whatsapp · sms · email</strong></span>
-                <span className="connection-state">one identity</span>
+                <span className="connection-detail"><span>cloud phone / sidecar</span><strong>mobile apps · sms · 2fa</strong></span>
+                <span className="connection-state">prototype</span>
                 <ArrowUpRight className="connection-arrow" aria-hidden="true" />
               </div>
             </div>

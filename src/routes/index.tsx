@@ -18,9 +18,9 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "agentry — agent identity kits" },
-      { name: "description", content: "one identity for every way to reach your agent." },
+      { name: "description", content: "one identity, a persistent computer and a phone sidecar for every agent." },
       { property: "og:title", content: "agentry — agent identity kits" },
-      { property: "og:description", content: "one identity for every way to reach your agent." },
+      { property: "og:description", content: "one identity, a persistent computer and a phone sidecar for every agent." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -39,8 +39,8 @@ function Index() {
               <span>every way to reach your agent.</span>
             </h1>
             <p className="hero-summary">
-              give every agent a name, a number, an inbox, an a2a endpoint and its own computer.
-              one identity, connected across the places people already are.
+              give every agent its own persistent computer, name, number, inbox and a2a endpoint.
+              pair it with a cloud phone when mobile apps matter.
             </p>
             <div className="hero-actions">
               <Button asChild className="action-primary">
@@ -127,7 +127,7 @@ function Index() {
                 <div className="product-icon" data-tone="cyan"><Laptop aria-hidden="true" /></div>
                 <p className="product-index">02 / compute</p>
                 <h3>a computer of its own</h3>
-                <p>a persistent workspace with state the agent can pick up again.</p>
+                <p>a persistent linux or other workspace, with an optional cloud-phone sidecar.</p>
                 <span className="product-arrow" aria-hidden="true"><ArrowUpRight /></span>
               </article>
             </Link>
