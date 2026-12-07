@@ -1,12 +1,10 @@
+import { createElement, useEffect, useRef } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   ArrowRight,
   ArrowUpRight,
   AtSign,
-  Bot,
   Laptop,
-  MessageCircle,
-  Network,
   Phone,
 } from "lucide-react";
 
@@ -27,7 +25,80 @@ export const Route = createFileRoute("/")({
   }),
 });
 
+function colorTokenAsHex(context: CanvasRenderingContext2D, tokenName: string): string | undefined {
+  const tokenValue = getComputedStyle(document.documentElement).getPropertyValue(tokenName).trim();
+  if (!tokenValue) return undefined;
+
+  context.clearRect(0, 0, 1, 1);
+  context.fillStyle = tokenValue;
+  context.fillRect(0, 0, 1, 1);
+
+  const [red, green, blue] = context.getImageData(0, 0, 1, 1).data;
+  if (red === undefined || green === undefined || blue === undefined) return undefined;
+
+  return `#${[red, green, blue].map((channel) => channel.toString(16).padStart(2, "0")).join("")}`;
+}
+
 function Index() {
+  const glyphCardRef = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    const glyphCard = glyphCardRef.current;
+    if (!glyphCard) return;
+
+    const colorCanvas = document.createElement("canvas");
+    colorCanvas.width = 1;
+    colorCanvas.height = 1;
+    const colorContext = colorCanvas.getContext("2d", { willReadFrequently: true });
+    if (!colorContext) return;
+
+    const background = colorTokenAsHex(colorContext, "--background");
+    const foreground = colorTokenAsHex(colorContext, "--foreground");
+    const muted = colorTokenAsHex(colorContext, "--muted-foreground");
+    const accent = colorTokenAsHex(colorContext, "--accent");
+    const signal = colorTokenAsHex(colorContext, "--signal");
+    if (!background || !foreground || !muted || !accent || !signal) return;
+
+    // the supplied card accepts hex colors, so read them from the shared theme tokens.
+    const cardAttributes: Array<[string, string]> = [
+      ["sentence", "one identity. every way to reach your agent."],
+      ["label1", "agentry / identity kit"],
+      ["label2", "ava-01 / sample agent"],
+      ["word", "agentry"],
+      ["bg", background],
+      ["bgdark", background],
+      ["text", foreground],
+      ["textdark", foreground],
+      ["ink", foreground],
+      ["inkdark", foreground],
+      ["mid", muted],
+      ["middark", muted],
+      ["dim", accent],
+      ["dimdark", accent],
+      ["accent", signal],
+      ["accentdark", signal],
+      ["density", "38"],
+      ["radius", "0.025"],
+      ["speed", "0.65"],
+    ];
+    for (const [attributeName, attributeValue] of cardAttributes) {
+      glyphCard.setAttribute(attributeName, attributeValue);
+    }
+
+    const existingScript = document.querySelector<HTMLScriptElement>("script[data-glyph-card-black]");
+    if (existingScript) return;
+
+    const script = document.createElement("script");
+    script.src = "/vendor/glyph-card-black.js";
+    script.async = true;
+    script.dataset["glyphCardBlack"] = "loaded";
+    document.head.appendChild(script);
+
+    return () => {
+      if (!customElements.get("glyph-card-black")) script.remove();
+    };
+  }, []);
+
   return (
     <AgentryFrame>
       <section className="home-hero">
@@ -56,46 +127,21 @@ function Index() {
             <p className="hero-footnote"><span aria-hidden="true">↳</span> one agent. more ways in.</p>
           </div>
 
-          <div className="identity-console" aria-label="sample agent identity dashboard">
+          <div className="identity-console" aria-label="sample agent identity homescreen">
             <div className="console-head">
               <span><span className="console-mark" aria-hidden="true">a</span> sample kit / ava-01</span>
               <span className="console-state"><span className="status-light" />identity ready</span>
             </div>
-            <div className="metric-grid" role="list">
-              <article className="metric-tile" data-tone="signal" role="listitem">
-                <div className="metric-heading"><span>agent id</span><Bot aria-hidden="true" /></div>
-                <div className="metric-value">ava-01</div>
-                <div className="metric-caption">one stable identity</div>
-              </article>
-              <article className="metric-tile" data-tone="cyan" role="listitem">
-                <div className="metric-heading"><span>a2a route</span><Network aria-hidden="true" /></div>
-                <div className="metric-value">linked</div>
-                <div className="metric-caption">agent to agent</div>
-              </article>
-              <article className="metric-tile" data-tone="amber" role="listitem">
-                <div className="metric-heading"><span>phone</span><Phone aria-hidden="true" /></div>
-                <div className="metric-value">+1 202</div>
-                <div className="metric-caption">voice + messages</div>
-              </article>
-              <article className="metric-tile" data-tone="cyan" role="listitem">
-                <div className="metric-heading"><span>email</span><AtSign aria-hidden="true" /></div>
-                <div className="metric-value metric-email">ava@demo.agentry.dev</div>
-                <div className="metric-caption">its own inbox</div>
-              </article>
-              <article className="metric-tile" data-tone="signal" role="listitem">
-                <div className="metric-heading"><span>computer</span><Laptop aria-hidden="true" /></div>
-                <div className="metric-value">persistent</div>
-                <div className="metric-caption">its own workspace</div>
-              </article>
-              <article className="metric-tile" data-tone="amber" role="listitem">
-                <div className="metric-heading"><span>finance</span><MessageCircle aria-hidden="true" /></div>
-                <div className="metric-value">soon</div>
-                <div className="metric-caption">more in the works</div>
-              </article>
-            </div>
+            {createElement("glyph-card-black", {
+              className: "glyph-home-card",
+              ref: glyphCardRef,
+              "aria-label": "interactive glyph card for agentry's sample agent",
+            })}
             <div className="console-foot">
               <span>all endpoints / one agent</span>
-              <span>demo identity · not connected</span>
+              <a href="https://metalforge.xyz/glyphblack" target="_blank" rel="noreferrer">
+                made with metalforge<ArrowUpRight aria-hidden="true" />
+              </a>
             </div>
           </div>
         </div>

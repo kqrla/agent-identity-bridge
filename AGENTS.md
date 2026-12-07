@@ -30,3 +30,5 @@ use the editor.
 <!-- LOVABLE:END -->
 
 Build public pages as file-based route leaves inside a shared site frame, with route-specific metadata colocated in each leaf; this keeps navigation and page identity consistent.
+
+load the homescreen glyph-card script only after hydration, because it defines browser-only custom elements that must stay outside the server-rendered module graph.

@@ -1,7 +1,18 @@
-## current work
-- [ ] update home, device, and sample identity copy for per-agent persistent computers and the experimental phone sidecar.
-- [ ] build a computer and phone homescreen preview for the device page.
-- [ ] adapt the supplied glyph card black script for the agentry home screen, after reviewing its license and runtime behavior.
-- [ ] apply the Catppuccin Mocha palette through shared theme tokens.
-- [ ] add lowercase project guides for local use, portability, structure, features, stack, overview, and future direction.
-- [ ] run routing tests and verify desktop/mobile pages, metadata, and preview health.
+## delivered
+- [x] align home, device, and identity copy with an agent-owned persistent computer and experimental phone sidecar.
+- [x] add paired computer and phone homescreens to the device page.
+- [x] adapt the supplied glyph card for the home page and retain its attribution and font notices.
+- [x] apply catppuccin mocha through shared theme tokens.
+- [x] add lowercase guides for setup, portability, architecture, features, stack, and product overview.
+- [x] verify routes, metadata, responsive screens, and the preview.
+
+## short term
+- replace sample contact details with owner-approved live endpoints before presenting them as active.
+- verify the current spawnables computer and phone provisioning status before describing sidecars as live.
+
+## mid term
+- connect verified device provisioning and lifecycle states to each agent identity.
+- add owner-managed identity and endpoint updates after choosing an account and privacy model.
+
+## long term
+- introduce auditable financial identity and controls when the product and permissions are defined.
