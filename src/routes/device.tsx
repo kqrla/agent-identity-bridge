@@ -103,7 +103,6 @@ function DevicePage() {
                 </div>
                 <div className="phone-prototype"><Smartphone aria-hidden="true" />prototype</div>
               </aside>
-              </div>
             </div>
             <div className="machine-caption"><span><RefreshCw aria-hidden="true" />keeps its place between tasks</span><span>computer + optional phone</span></div>
           </div>
