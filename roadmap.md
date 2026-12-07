@@ -1,7 +1,7 @@
 ## delivered
 - [x] align home, device, and identity copy with an agent-owned persistent computer and experimental phone sidecar.
 - [x] add paired computer and phone homescreens to the device page.
-- [x] adapt the supplied glyph card for the home page and retain its attribution and font notices.
+- [x] run the supplied glyph effect across the full home viewport, keep the page copy clear, and retain attribution.
 - [x] apply catppuccin mocha through shared theme tokens.
 - [x] add lowercase guides for setup, portability, architecture, features, stack, and product overview.
 - [x] verify routes, metadata, responsive screens, and the preview.

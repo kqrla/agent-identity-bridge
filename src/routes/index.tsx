@@ -40,11 +40,11 @@ function colorTokenAsHex(context: CanvasRenderingContext2D, tokenName: string): 
 }
 
 function Index() {
-  const glyphCardRef = useRef<HTMLElement | null>(null);
+  const glyphEffectRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
-    const glyphCard = glyphCardRef.current;
-    if (!glyphCard) return;
+    const glyphEffect = glyphEffectRef.current;
+    if (!glyphEffect) return;
 
     const colorCanvas = document.createElement("canvas");
     colorCanvas.width = 1;
@@ -61,10 +61,12 @@ function Index() {
 
     // the supplied card accepts hex colors, so read them from the shared theme tokens.
     const cardAttributes: Array<[string, string]> = [
-      ["sentence", "one identity. every way to reach your agent."],
-      ["label1", "agentry / identity kit"],
-      ["label2", "ava-01 / sample agent"],
+      ["sentence", ""],
+      ["label1", ""],
+      ["label2", ""],
       ["word", "agentry"],
+      ["mark", "false"],
+      ["background", "false"],
       ["bg", background],
       ["bgdark", background],
       ["text", foreground],
@@ -77,30 +79,56 @@ function Index() {
       ["dimdark", accent],
       ["accent", signal],
       ["accentdark", signal],
-      ["density", "38"],
-      ["radius", "0.025"],
+      ["density", "24"],
+      ["radius", "0"],
       ["speed", "0.65"],
     ];
     for (const [attributeName, attributeValue] of cardAttributes) {
-      glyphCard.setAttribute(attributeName, attributeValue);
+      glyphEffect.setAttribute(attributeName, attributeValue);
     }
 
-    const existingScript = document.querySelector<HTMLScriptElement>("script[data-glyph-card-black]");
-    if (existingScript) return;
+    const relayPointer = (event: PointerEvent) => {
+      if (!event.isTrusted) return;
+      const surface = glyphEffect.querySelector<HTMLElement>("[data-mf-glyphcard]");
+      if (!surface) return;
 
-    const script = document.createElement("script");
-    script.src = "/vendor/glyph-card-black.js";
-    script.async = true;
-    script.dataset["glyphCardBlack"] = "loaded";
-    document.head.appendChild(script);
+      surface.dispatchEvent(new PointerEvent(event.type, {
+        bubbles: true,
+        clientX: event.clientX,
+        clientY: event.clientY,
+        pointerId: event.pointerId,
+        pointerType: event.pointerType,
+        isPrimary: event.isPrimary,
+      }));
+    };
+
+    window.addEventListener("pointermove", relayPointer);
+    window.addEventListener("pointerdown", relayPointer);
+    const existingScript = document.querySelector<HTMLScriptElement>("script[data-glyph-card-black]");
+    let script: HTMLScriptElement | undefined;
+    if (!existingScript) {
+      script = document.createElement("script");
+      script.src = "/vendor/glyph-card-black.js";
+      script.async = true;
+      script.dataset["glyphCardBlack"] = "loaded";
+      document.head.appendChild(script);
+    }
 
     return () => {
-      if (!customElements.get("glyph-card-black")) script.remove();
+      window.removeEventListener("pointermove", relayPointer);
+      window.removeEventListener("pointerdown", relayPointer);
+      if (script && !customElements.get("glyph-card-black")) script.remove();
     };
   }, []);
 
   return (
     <AgentryFrame>
+      <div className="home-screen-backdrop" aria-hidden="true">
+        {createElement("glyph-card-black", {
+          className: "glyph-fullscreen-effect",
+          ref: glyphEffectRef,
+        })}
+      </div>
       <section className="home-hero">
         <div className="container hero-layout">
           <div className="hero-copy">
@@ -124,25 +152,12 @@ function Index() {
                 <Link to="/contact">see how it connects</Link>
               </Button>
             </div>
-            <p className="hero-footnote"><span aria-hidden="true">↳</span> one agent. more ways in.</p>
-          </div>
-
-          <div className="identity-console" aria-label="sample agent identity homescreen">
-            <div className="console-head">
-              <span><span className="console-mark" aria-hidden="true">a</span> sample kit / ava-01</span>
-              <span className="console-state"><span className="status-light" />identity ready</span>
-            </div>
-            {createElement("glyph-card-black", {
-              className: "glyph-home-card",
-              ref: glyphCardRef,
-              "aria-label": "interactive glyph card for agentry's sample agent",
-            })}
-            <div className="console-foot">
-              <span>all endpoints / one agent</span>
+            <p className="hero-footnote">
+              <span aria-hidden="true">↳</span> one agent. more ways in.
               <a href="https://metalforge.xyz/glyphblack" target="_blank" rel="noreferrer">
-                made with metalforge<ArrowUpRight aria-hidden="true" />
+                glyph effect by metalforge<ArrowUpRight aria-hidden="true" />
               </a>
-            </div>
+            </p>
           </div>
         </div>
       </section>
