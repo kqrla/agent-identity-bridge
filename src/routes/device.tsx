@@ -16,6 +16,8 @@ import {
 
 import { AgentryFrame } from "@/components/agentry-frame";
 import { Button } from "@/components/ui/button";
+import { ProductNavigation } from "@/components/product-page";
+import { productLinks } from "@/lib/product-pages";
 
 export const Route = createFileRoute("/device")({
   component: DevicePage,
@@ -34,13 +36,14 @@ export const Route = createFileRoute("/device")({
 function DevicePage() {
   return (
     <AgentryFrame>
+      <ProductNavigation group="device" />
       <section className="page-hero">
         <div className="container device-layout">
           <div className="page-copy">
             <p className="eyebrow"><span className="status-light" />02 / personal devices</p>
-            <h1 className="page-title">every agent gets its own computer.</h1>
+            <h1 className="page-title">agent devices.</h1>
             <p className="page-summary">
-              a persistent linux workspace, or another machine environment, keeps files, logins and state between sessions.
+              every agent gets its own computer. a persistent linux, windows or macos environment keeps files, logins and state between sessions.
               pair it with an optional cloud-phone sidecar for mobile apps and phone workflows.
             </p>
             <div className="page-actions">
@@ -108,6 +111,8 @@ function DevicePage() {
           </div>
         </div>
       </section>
+
+      <section className="device-directory container"><p className="eyebrow">[ choose its workspace ]</p>{productLinks.device.filter((item) => item.to !== '/device').map((item) => <Link key={item.to} to={item.to}><span>{item.label}</span><ArrowUpRight aria-hidden="true" /></Link>)}</section>
 
       <section className="device-principles">
         <div className="container">

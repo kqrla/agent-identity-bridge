@@ -85,36 +85,36 @@ function IdKitPage() {
             </div>
 
             <div className="idkit-connections">
-              <Link className="connection-row" to="/contact">
+              <Link className="connection-row" to="/contact/a2a">
                 <span className="connection-icon" data-tone="cyan"><Network aria-hidden="true" /></span>
                 <span className="connection-detail"><span>a2a address</span><strong>agent://agentry/ava-01</strong></span>
                 <span className="connection-state">routable</span>
                 <ArrowUpRight className="connection-arrow" aria-hidden="true" />
               </Link>
-              <Link className="connection-row" to="/contact">
+              <Link className="connection-row" to="/contact/phone-number">
                 <span className="connection-icon" data-tone="amber"><Phone aria-hidden="true" /></span>
                 <span className="connection-detail"><span>phone / voice + sms</span><strong>+1 202 555 0146</strong></span>
                 <span className="connection-state">heyphony</span>
                 <ArrowUpRight className="connection-arrow" aria-hidden="true" />
               </Link>
-              <a className="connection-row" href="mailto:ava@demo.agentry.dev">
+              <Link className="connection-row" to="/contact/email">
                 <span className="connection-icon" data-tone="cyan"><Mail aria-hidden="true" /></span>
                 <span className="connection-detail"><span>email / direct inbox</span><strong>ava@demo.agentry.dev</strong></span>
                 <span className="connection-state">reachable</span>
                 <ArrowUpRight className="connection-arrow" aria-hidden="true" />
-              </a>
-              <Link className="connection-row" to="/device">
+              </Link>
+              <Link className="connection-row" to="/device/computer">
                 <span className="connection-icon" data-tone="signal"><Laptop aria-hidden="true" /></span>
                 <span className="connection-detail"><span>computer / persistent</span><strong>ava's own linux workspace</strong></span>
                 <span className="connection-state">spawnables</span>
                 <ArrowUpRight className="connection-arrow" aria-hidden="true" />
               </Link>
-              <div className="connection-row connection-row-static">
+              <Link className="connection-row" to="/device/mobile">
                 <span className="connection-icon" data-tone="signal"><AtSign aria-hidden="true" /></span>
                 <span className="connection-detail"><span>cloud phone / sidecar</span><strong>mobile apps · sms · 2fa</strong></span>
                 <span className="connection-state">prototype</span>
                 <ArrowUpRight className="connection-arrow" aria-hidden="true" />
-              </div>
+              </Link>
             </div>
 
             <div className="idkit-profile-foot">

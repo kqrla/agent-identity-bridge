@@ -3,11 +3,13 @@ import { Link, useRouterState } from "@tanstack/react-router";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
+import { productLinks } from "@/lib/product-pages";
 
 const navigation = [
   { label: "id kit", to: "/idkit" },
   { label: "contact", to: "/contact" },
   { label: "device", to: "/device" },
+  { label: "browser", to: "/browser" },
   { label: "finance", to: "/finance" },
 ] as const;
 
@@ -36,7 +38,7 @@ export function AgentryFrame({ children }: { children: ReactNode }) {
                 className={`site-nav-link${pathname === item.to ? " is-active" : ""}`}
                 aria-current={pathname === item.to ? "page" : undefined}
               >
-                {item.label}
+                <span aria-hidden="true">[ </span>{item.label}<span aria-hidden="true"> ]</span>
               </Link>
             ))}
           </nav>
@@ -71,9 +73,13 @@ export function AgentryFrame({ children }: { children: ReactNode }) {
             <p className="footer-note">an identity layer for agents beyond the chat.</p>
           </div>
           <div className="footer-meta">
-            <span>built to connect</span>
+            <span>product preview / not a provisioning service</span>
             <Link to="/idkit">agent identity / 001</Link>
           </div>
+        </div>
+        <div className="container footer-directory">
+          {(['contact', 'device'] as const).map((group) => <nav key={group} aria-label={`${group} directory`}><span>[ {group} ]</span>{productLinks[group].map((item) => <Link key={item.to} to={item.to}>{item.label}<ArrowUpRight aria-hidden="true" /></Link>)}</nav>)}
+          <nav aria-label="identity directory"><span>[ agentry ]</span><Link to="/idkit">id kit<ArrowUpRight aria-hidden="true" /></Link><Link to="/finance">finance / coming soon<ArrowUpRight aria-hidden="true" /></Link></nav>
         </div>
       </footer>
     </div>

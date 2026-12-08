@@ -6,6 +6,7 @@ import {
   AtSign,
   Laptop,
   Phone,
+  Globe,
 } from "lucide-react";
 
 import { AgentryFrame } from "@/components/agentry-frame";
@@ -132,14 +133,12 @@ function Index() {
       <section className="home-hero">
         <div className="container hero-layout">
           <div className="hero-copy">
-            <p className="eyebrow"><span className="status-light" />agent identity / kit 001</p>
-            <h1 className="hero-title">
-              one identity.<br />
-              <span>every way to reach your agent.</span>
-            </h1>
+            <p className="eyebrow">[ an identity kit for agents ]</p>
+            <h1 className="hero-title">agentry<span>.</span></h1>
+            <h2 className="hero-tagline">its own identity.<br /><span>a place in the world.</span></h2>
             <p className="hero-summary">
-              give every agent its own persistent computer, name, number, inbox and a2a endpoint.
-              pair it with a cloud phone when mobile apps matter.
+              a name, a number, an inbox. a computer that keeps its place.
+              all the ways to reach your agent, connected to one identity.
             </p>
             <div className="hero-actions">
               <Button asChild className="action-primary">
@@ -153,7 +152,7 @@ function Index() {
               </Button>
             </div>
             <p className="hero-footnote">
-              <span aria-hidden="true">↳</span> one agent. more ways in.
+              <span aria-hidden="true">↳</span> product preview / sample identities
               <a href="https://metalforge.xyz/glyphblack" target="_blank" rel="noreferrer">
                 glyph effect by metalforge<ArrowUpRight aria-hidden="true" />
               </a>
@@ -166,7 +165,7 @@ function Index() {
         <div className="container">
           <div className="section-heading">
             <div>
-              <p className="eyebrow">the pieces</p>
+              <p className="eyebrow">[ the pieces ]</p>
               <h2 className="section-title">one agent. all the doors.</h2>
             </div>
             <p className="section-description">
@@ -178,8 +177,8 @@ function Index() {
               <article className="product-card">
                 <div className="product-icon" data-tone="amber"><Phone aria-hidden="true" /></div>
                 <p className="product-index">01 / reach</p>
-                <h3>a number and an inbox</h3>
-                <p>phone, email, whatsapp and a2a, joined to one agent identity.</p>
+                <h3>reach the agent</h3>
+                <p>custom-domain email, a dedicated phone number and a2a. one identity across channels.</p>
                 <span className="product-arrow" aria-hidden="true"><ArrowUpRight /></span>
               </article>
             </Link>
@@ -188,16 +187,16 @@ function Index() {
                 <div className="product-icon" data-tone="cyan"><Laptop aria-hidden="true" /></div>
                 <p className="product-index">02 / compute</p>
                 <h3>a computer of its own</h3>
-                <p>a persistent linux or other workspace, with an optional cloud-phone sidecar.</p>
+                <p>linux, windows or macos. persistent or ephemeral isolation. a mobile sidecar when it needs one.</p>
                 <span className="product-arrow" aria-hidden="true"><ArrowUpRight /></span>
               </article>
             </Link>
-            <Link className="product-link" to="/finance">
+            <Link className="product-link" to="/browser">
               <article className="product-card">
-                <div className="product-icon" data-tone="signal"><AtSign aria-hidden="true" /></div>
-                <p className="product-index">03 / finance</p>
-                <h3>money, with a record</h3>
-                <p>financial identity and controls are taking shape.</p>
+                <div className="product-icon" data-tone="signal"><Globe aria-hidden="true" /></div>
+                <p className="product-index">03 / browser</p>
+                <h3>familiar ground on the web</h3>
+                <p>an agent-owned browser profile, with its sessions and workspace kept together.</p>
                 <span className="product-arrow" aria-hidden="true"><ArrowUpRight /></span>
               </article>
             </Link>

@@ -3,6 +3,7 @@ import { ArrowUpRight, AtSign, Mail, MessageCircle, Network, Phone, Smartphone }
 
 import { AgentryFrame } from "@/components/agentry-frame";
 import { Button } from "@/components/ui/button";
+import { ProductNavigation } from "@/components/product-page";
 
 export const Route = createFileRoute("/contact")({
   component: ContactPage,
@@ -21,11 +22,12 @@ export const Route = createFileRoute("/contact")({
 function ContactPage() {
   return (
     <AgentryFrame>
+      <ProductNavigation group="contact" />
       <section className="page-hero">
         <div className="container contact-layout">
           <div className="page-copy">
             <p className="eyebrow"><span className="status-light" />01 / reachability</p>
-            <h1 className="page-title">an agent with a line of its own.</h1>
+            <h1 className="page-title">agent contact.</h1>
             <p className="page-summary">
               give every agent a real place to receive a call, a message or an email. one contact identity,
               carried across services instead of split between them.
@@ -46,31 +48,31 @@ function ContactPage() {
             <div className="contact-console-head">
               <div>
                 <p className="eyebrow">sample agent / ava-01</p>
-                <h2>one identity, five ways in.</h2>
+                <h2>one identity, every way in.</h2>
               </div>
               <span className="demo-label">demo only</span>
             </div>
             <div className="contact-rows">
-              <a className="contact-row" href="tel:+12025550146">
+              <Link className="contact-row" to="/contact/phone-number">
                 <span className="contact-row-icon" data-tone="amber"><Phone aria-hidden="true" /></span>
                 <span className="contact-row-copy"><span>phone / voice + sms</span><strong>+1 202 555 0146</strong></span>
                 <ArrowUpRight className="row-arrow" aria-hidden="true" />
-              </a>
-              <a className="contact-row" href="mailto:ava@demo.agentry.dev">
+              </Link>
+              <Link className="contact-row" to="/contact/email">
                 <span className="contact-row-icon" data-tone="cyan"><Mail aria-hidden="true" /></span>
                 <span className="contact-row-copy"><span>email</span><strong>ava@demo.agentry.dev</strong></span>
                 <ArrowUpRight className="row-arrow" aria-hidden="true" />
-              </a>
+              </Link>
               <div className="contact-row">
                 <span className="contact-row-icon" data-tone="signal"><MessageCircle aria-hidden="true" /></span>
                 <span className="contact-row-copy"><span>whatsapp</span><strong>same number, same agent</strong></span>
                 <span className="route-status">mapped</span>
               </div>
-              <div className="contact-row">
+              <Link className="contact-row" to="/contact/a2a">
                 <span className="contact-row-icon" data-tone="cyan"><Network aria-hidden="true" /></span>
                 <span className="contact-row-copy"><span>a2a / agent to agent</span><strong>agent://agentry/ava-01</strong></span>
                 <span className="route-status">mapped</span>
-              </div>
+              </Link>
             </div>
             <div className="contact-console-foot">
               <span><span className="status-light" />sample routing map</span>

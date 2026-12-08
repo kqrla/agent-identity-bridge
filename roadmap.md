@@ -1,4 +1,7 @@
 ## delivered
+- [ ] redesign the shared site and home around fulmina.re's editorial, bracketed navigation direction.
+- [ ] add distinct email, phone-number, a2a, computer, isolation, mobile, and browser product pages.
+- [ ] connect all product navigation and verify desktop, mobile, and page metadata.
 - [x] align home, device, and identity copy with an agent-owned persistent computer and experimental phone sidecar.
 - [x] add paired computer and phone homescreens to the device page.
 - [x] run the supplied glyph effect across the full home viewport, keep the page copy clear, and retain attribution.
